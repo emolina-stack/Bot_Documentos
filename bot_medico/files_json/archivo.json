@@ -1,0 +1,53 @@
+{
+    "total_filas": 3,
+    "columnas": [
+        "Número de Identificación",
+        "Apellidos",
+        "Nombres",
+        "Título",
+        "Nivel",
+        "Institución",
+        "Tipo",
+        "Fecha de Grado",
+        "Profesión",
+        "Fecha de Registro"
+    ],
+    "datos": [
+        {
+            "Número de Identificación": "1712513256",
+            "Apellidos": "AGUINAGA ROMERO",
+            "Nombres": "FERNANDO ESTEBAN",
+            "Título": "ESPECIALISTA EN PEDIATRIA",
+            "Nivel": "CUARTO NIVEL",
+            "Institución": "UNIVERSIDAD INTERNACIONAL DEL ECUADOR",
+            "Tipo": "NACIONAL",
+            "Fecha de Grado": "2007-01-22",
+            "Profesión": "PEDIATRIA",
+            "Fecha de Registro": "2015-03-04"
+        },
+        {
+            "Número de Identificación": "1712513256",
+            "Apellidos": "AGUINAGA ROMERO",
+            "Nombres": "FERNANDO ESTEBAN",
+            "Título": "CLINICAL FELLOWSHIP IN NEONATAL - PERINATAL MEDICINE",
+            "Nivel": "CUARTO NIVEL",
+            "Institución": "UNIVERSIDAD DE COLUMBIA BRITANICA",
+            "Tipo": "EXTRANJERO",
+            "Fecha de Grado": "2012-06-19",
+            "Profesión": "FELLOW",
+            "Fecha de Registro": "2015-03-04"
+        },
+        {
+            "Número de Identificación": "1712513256",
+            "Apellidos": "AGUINAGA ROMERO",
+            "Nombres": "FERNANDO ESTEBAN",
+            "Título": "DOCTOR EN MEDICINA Y CIRUGIA",
+            "Nivel": "TERCER NIVEL",
+            "Institución": "UNIVERSIDAD CENTRAL DEL ECUADOR",
+            "Tipo": "NACIONAL",
+            "Fecha de Grado": "",
+            "Profesión": "MEDICO/A",
+            "Fecha de Registro": "2015-01-28"
+        }
+    ]
+}
