@@ -1,0 +1,73 @@
+{
+    "total_filas": 3,
+    "columnas": [
+        "Unicódigo",
+        "Ruc",
+        "Razon Social",
+        "Nombre Comercial",
+        "Categoría",
+        "Tipología",
+        "Provincia",
+        "Canton",
+        "Parroquia",
+        "Dirección",
+        "Teléfono",
+        "No. PF",
+        "Fecha Emisión",
+        "Fecha Caducidad",
+        "Estado Permiso"
+    ],
+    "datos": [
+        {
+            "Unicódigo": "43514",
+            "Ruc": "0992454407001",
+            "Razon Social": "INTERHOSPITAL S.A.",
+            "Nombre Comercial": "INTERHOSPITAL S.A.",
+            "Categoría": "PRIVADO",
+            "Tipología": "RADIOLOGÍA E IMAGEN DE ALTA COMPLEJIDAD",
+            "Provincia": "GUAYAS",
+            "Canton": "GUAYAQUIL",
+            "Parroquia": "TARQUI",
+            "Dirección": "AVENIDA FRANCISCO BOLOÑA 715A Y DECIMA",
+            "Teléfono": "0980084157",
+            "No. PF": "ACESS-2025-Z08-0236195",
+            "Fecha Emisión": "2025-06-02",
+            "Fecha Caducidad": "2026-06-02",
+            "Estado Permiso": "VIGENTE"
+        },
+        {
+            "Unicódigo": "58705",
+            "Ruc": "0992454407001",
+            "Razon Social": "INTERHOSPITAL S.A.",
+            "Nombre Comercial": "INTERHOSPITAL S.A.",
+            "Categoría": "PRIVADO",
+            "Tipología": "HOSPITAL DE ESPECIALIDADES",
+            "Provincia": "GUAYAS",
+            "Canton": "GUAYAQUIL",
+            "Parroquia": "TARQUI",
+            "Dirección": "AV. DEL BOMBERO",
+            "Teléfono": "0980084157",
+            "No. PF": "",
+            "Fecha Emisión": "",
+            "Fecha Caducidad": "",
+            "Estado Permiso": "EN TRAMITE"
+        },
+        {
+            "Unicódigo": "62886",
+            "Ruc": "0992454407001",
+            "Razon Social": "INTERHOSPITAL S.A.",
+            "Nombre Comercial": "INTERHOSPITAL S.A.",
+            "Categoría": "PRIVADO",
+            "Tipología": "AMBULANCIA DE SOPORTE VITAL AVANZADO TERRESTRE",
+            "Provincia": "GUAYAS",
+            "Canton": "GUAYAQUIL",
+            "Parroquia": "TARQUI",
+            "Dirección": "AVENIDA DEL BOMBERO KM 6 1/2 VIA A LA COSTA",
+            "Teléfono": "0980084157",
+            "No. PF": "ACESS-2025-Z08-0230001",
+            "Fecha Emisión": "2025-03-25",
+            "Fecha Caducidad": "2026-03-25",
+            "Estado Permiso": "VIGENTE"
+        }
+    ]
+}
