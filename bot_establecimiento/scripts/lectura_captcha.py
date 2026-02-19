@@ -47,7 +47,7 @@ def response_captcha(ruta_captcha):
             captcha = match.group(1)
             print(captcha)          
         else:
-            print("No se encontraron comillas")
+            # print("No se encontraron comillas")
             captcha=texto_completo
         return captcha
     except Exception as e:

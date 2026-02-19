@@ -1,15 +1,23 @@
 from camoufox.sync_api import Camoufox
-from lectura_captcha import response_captcha
+from scripts.lectura_captcha import response_captcha
 from openpyxl import Workbook
 from pathlib import Path
+from utils.loggin_setup import configurar_logging
 
 import json
+import logging
 
 URL_PATH="http://www.acess.gob.ec/acess-app-servicio-ciudadano/public/permisoFuncionamiento/consulta.jsf"
 RUC="0992454407001"
 # RUC="0992454407002"
 CAPTCHA=""
 
+logger, ruta_log = configurar_logging(
+    nombre_script="ejecucion_bot_establecimiento",
+    carpeta="logs",
+    nivel=logging.DEBUG,           # o INFO, WARNING, etc.
+    mostrar_consola=True
+)
 
 with Camoufox(window=(1366, 768), headless=True) as browser: 
     page = browser.new_page()
@@ -23,7 +31,8 @@ with Camoufox(window=(1366, 768), headless=True) as browser:
     page.wait_for_timeout(3000)
 
         #//*[@id="buscar"]
-    print("INGRESO DE RUC" )
+    # print("INGRESO DE RUC" )
+    logger.info("INGRESO DE RUC" )
     buscar_input = page.locator("//*[@id='buscar']")
     buscar_input.wait_for(state="visible", timeout=10000)   
     buscar_input.fill(RUC)
@@ -41,11 +50,13 @@ with Camoufox(window=(1366, 768), headless=True) as browser:
 
     while intento < MAX_INTENTOS and not captcha_exitoso:
         intento += 1
-        print(f"\n🔄 Intento {intento}/{MAX_INTENTOS} de lectura de CAPTCHA")
+        # print(f"\n🔄 Intento {intento}/{MAX_INTENTOS} de lectura de CAPTCHA")
+        logger.info(f"Intento {intento}/{MAX_INTENTOS} de lectura de CAPTCHA")
 
         #   <img id="imgCaptchaId" src="/acess-app-servicio-ciudadano/captcha.jpg">
         captcha_img=page.locator("#imgCaptchaId")#img[id*='imgCaptchaId']
-        print("imagen encontrada",captcha_img)
+        # print("imagen encontrada",captcha_img)
+        # logger.info(f"imagen encontrada: {captcha_img}")
 
         captcha_bytes = captcha_img.screenshot(type="png")
         captcha_img.screenshot(path=r"C:\\temp\ImageCaptcha.png")
@@ -53,12 +64,15 @@ with Camoufox(window=(1366, 768), headless=True) as browser:
         text_captcha=response_captcha(captcha_bytes)
 
         if text_captcha:
-            print(f"✅ Texto reconocido en intento {intento}: {text_captcha}")
+            # print(f"✅ Texto reconocido en intento {intento}: {text_captcha}")
+            logger.info(f"Texto reconocido en intento {intento}: {text_captcha}")
             captcha_exitoso = True
         else:
-            print(f"❌ No se pudo leer el CAPTCHA en intento {intento}")
+            # print(f"❌ No se pudo leer el CAPTCHA en intento {intento}")
+            logger.warning(f"No se pudo leer el CAPTCHA en intento {intento}")
             if intento < MAX_INTENTOS:
-                print("Recargando CAPTCHA...")
+                # print("Recargando CAPTCHA...")
+                logger.info("Recargando CAPTCHA...")
                 page.reload()
                 page.wait_for_timeout(3000)
                 buscar_input = page.locator("//*[@id='buscar']")
@@ -68,14 +82,16 @@ with Camoufox(window=(1366, 768), headless=True) as browser:
                 page.wait_for_timeout(2000)
 
     if captcha_exitoso and text_captcha:
-        print("Texto reconocido:", text_captcha)
+        # print("Texto reconocido:", text_captcha)
+        logger.info(f"Texto reconocido: {text_captcha}")
 
         CAPTCHA = page.locator("#captchaCode")
         CAPTCHA.wait_for(state="visible", timeout=10000)
         CAPTCHA.fill(text_captcha)
 
         valor_ingresado = CAPTCHA.input_value()
-        print(f"Valor ingresado en #captchaCode: '{valor_ingresado}'")
+        # print(f"Valor ingresado en #captchaCode: '{valor_ingresado}'")
+        logger.info(f"Valor ingresado en #captchaCode: '{valor_ingresado}'")
 
         page.keyboard.press("Enter")
         page.wait_for_timeout(5000)
@@ -84,17 +100,20 @@ with Camoufox(window=(1366, 768), headless=True) as browser:
         # msg_error = page.locator(".ui-growl-item").filter(has_text="No existe información de este usuario")
         msg_error=page.locator(".ui-growl-item").filter(has_text='No existe la información ingresada')
         if msg_error.is_visible():
-            print("Establecimiento no encontrado")
+            # print("Establecimiento no encontrado")
+            logger.info("Establecimiento no encontrado")
             existe_tabla=False
 
         try:
             page.wait_for_selector("#tablaListaAsegurado", state="visible", timeout=10000)
             page.wait_for_selector("#tablaListaAsegurado_data", timeout=5000)
-            print("La tabla existe")
+            # print("La tabla existe")
+            logger.info("La tabla existe")
             existe_tabla = True
 
         except:
-            print("No se encontró el contenedor de la tabla")
+            # print("No se encontró el contenedor de la tabla")
+            logger.warning("No se encontró el contenedor de la tabla")
             existe_tabla = False
 
         if existe_tabla:
@@ -117,6 +136,7 @@ with Camoufox(window=(1366, 768), headless=True) as browser:
                 datos.append(fila_dict)
 
             if datos:
+                    logger.info("Armando excel")
                     wb=Workbook()
                     ws=wb.active
                     #   CABECERA
@@ -133,8 +153,10 @@ with Camoufox(window=(1366, 768), headless=True) as browser:
                     ruta = carpeta / "Establecimiento.xlsx"
                     wb.save(ruta)
 
-                    print(f"✅ EXCEL creado → {ruta}")
-                    print(f"Filas de datos: {len(datos)}")
+                    # print(f"✅ EXCEL creado → {ruta}")
+                    logger.info(f"EXCEL creado → {ruta}")
+                    logger.info(f"Filas de datos: {len(datos)}")
+                    # print(f"Filas de datos: {len(datos)}")
 
         # resultado = {
         #     "total_filas": len(datos),
